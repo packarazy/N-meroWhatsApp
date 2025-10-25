@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatear por WhatsApp Directo</title>
+    <style>
+        /* Estilos CSS BÁSICOS */
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            color: #128c7e;
+            margin-bottom: 20px;
+        }
+        input[type="tel"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #25d366; /* Color de WhatsApp */
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button:hover {
+            background-color: #1eaa4d;
+        }
+        .whatsapp-icon {
+            margin-right: 8px;
+            font-size: 1.2em; /* Puedes usar un emoji o un ícono real si usas librerías */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📱 Chatear Directo por WhatsApp</h1>
+    <p>Ingresa el número de teléfono con el código de país (sin el signo '+', espacios o guiones). Ej: **573101234567**</p>
+    
+    <input type="tel" id="phoneNumber" placeholder="Ej: 573101234567" required>
+    
+    <button onclick="redirectToWhatsApp()">
+        <span class="whatsapp-icon">💬</span> Abrir Chat en WhatsApp
+    </button>
+</div>
+
+<script>
+    function redirectToWhatsApp() {
+        // 1. Obtener el valor del campo de texto
+        let number = document.getElementById('phoneNumber').value;
+        
+        // 2. Limpiar el número (eliminar espacios, guiones, paréntesis)
+        let cleanedNumber = number.replace(/[^0-9]/g, ''); 
+        
+        // 3. Verificar si el campo está vacío o no es un número válido (opcional, pero recomendable)
+        if (cleanedNumber.length < 10) { 
+            alert('Por favor, ingresa un número de teléfono válido, incluyendo el código de país. (Mínimo 10 dígitos)');
+            return; // Detiene la función
+        }
+        
+        // 4. Crear el enlace de WhatsApp (usando la API wa.me)
+        // La estructura es: https://wa.me/CODIGODEPÁIS+NÚMERO
+        const whatsappURL = `https://wa.me/${cleanedNumber}`;
+        
+        // 5. Redirigir al usuario
+        window.open(whatsappURL, '_blank'); // Abre el enlace en una nueva pestaña
+    }
+</script>
+
+</body>
+</html>
